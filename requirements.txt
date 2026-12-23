@@ -1,0 +1,22 @@
+# T-002 — the exact versions that load model.pkl cleanly.
+# The artifact references `fasttransform`, so it was exported by fastai >= 2.8.
+# fastai 2.7.x cannot unpickle it (ModuleNotFoundError: fasttransform), which is
+# why fastcore/fasttransform are pinned here and in the manifest runtime block.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.4.1+cpu
+torchvision==0.19.1+cpu
+fastai==2.8.12
+fastcore==2.2.23
+fasttransform==0.0.5
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+pillow==11.0.0
+numpy<2
+scikit-learn==1.6.0
+
+pytest==8.3.4
+httpx==0.28.1

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned runtime (T-002)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff==0.8.4
+
+      - name: Lint
+        run: ruff check api inference registry evals tests scripts
+
+      - name: Verify runtime pins match the manifest
+        run: |
+          python - <<'PY'
+          from registry.loader import verify_runtime
+          from registry.manifest import Manifest
+          from pathlib import Path
+          for path in Path("registry/manifests").glob("*.json"):
+              verify_runtime(Manifest.load(path), strict=True)
+              print(f"{path.name}: pins OK")
+          PY
+
+      - name: Tests
+        run: pytest -q
+
+      - name: OpenAPI contract is current (T-003)
+        run: |
+          python scripts/export_openapi.py
+          git diff --exit-code docs/openapi.json
+
+      - name: Serving gate is honoured (P5)
+        run: |
+          python - <<'PY'
+          from registry.store import Registry
+          # Any manifest marked servable must carry evaluation numbers. The
+          # schema enforces this, so loading the registry is the check.
+          registry = Registry()
+          for manifest in registry.all():
+              print(f"{manifest.key}: {manifest.evaluation.status.value} "
+                    f"serving={manifest.serving.enabled}")
+          PY

@@ -1,0 +1,54 @@
+{
+  "model_id": "banana-spoilage",
+  "version": "0.1.0",
+  "produce_ids": ["banana"],
+
+  "artifact": {
+    "uri": "model.pkl",
+    "sha256": "e57e25f68732b879134a915780cbc8156b21ff8b9eec3296ea78b0c85feb67cc",
+    "size_bytes": 87510991,
+    "format": "fastai-learner-pkl"
+  },
+
+  "runtime": {
+    "python": "3.12",
+    "torch": "2.4.1",
+    "fastai": "2.8.12",
+    "torchvision": "0.19.1",
+    "fastcore": "2.2.23",
+    "fasttransform": "0.0.5"
+  },
+
+  "preprocessing": {
+    "resize": 224,
+    "method": "crop",
+    "normalize": "imagenet"
+  },
+
+  "question": "SPOILAGE",
+
+  "labels": [
+    { "vocab": "freshbanana",  "label": "FRESH",  "verdict": "EAT",        "display": "Looks fresh" },
+    { "vocab": "rottenbanana", "label": "ROTTEN", "verdict": "DO_NOT_EAT", "display": "Looks spoiled" }
+  ],
+
+  "calibration": { "temperature": null },
+  "thresholds": { "abstain_below": 0.75 },
+
+  "evaluation": {
+    "eval_set_id": null,
+    "evaluated_at": null,
+    "accuracy": null,
+    "rotten_recall": null,
+    "ece": null,
+    "status": "UNEVALUATED"
+  },
+
+  "serving": { "enabled": false },
+
+  "produce_gate": {
+    "allow": ["banana"],
+    "min_confidence": 0.1,
+    "enabled": true
+  }
+}

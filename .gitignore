@@ -1,0 +1,8 @@
+.venv/
+var/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.gradio/
+evals/reports/*.predictions.json

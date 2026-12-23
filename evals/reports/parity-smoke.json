@@ -1,0 +1,23 @@
+{
+  "compared": 12,
+  "passed": true,
+  "tolerance": 0.0001,
+  "served_vs_validation_context": {
+    "max_abs_prob_delta": 0.0,
+    "mean_abs_prob_delta": 0.0,
+    "label_mismatch_count": 0,
+    "examples": []
+  },
+  "served_vs_legacy_app_py": {
+    "max_abs_prob_delta": 0.00013042064892943017,
+    "mean_abs_prob_delta": 2.6546419832129686e-05,
+    "label_flips": 0,
+    "note": "C-02: the legacy path random-crops; divergence is expected here."
+  },
+  "legacy_self_determinism": {
+    "images_that_changed_answer_on_a_second_call": 1,
+    "max_abs_delta_between_two_calls": 0.00014530487533193082,
+    "note": "Anything above zero means the demo returns a different answer for the same photo on every press."
+  },
+  "served_latency_ms_p95": 60.00467800004117
+}
